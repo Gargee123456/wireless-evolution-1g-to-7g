@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="An interactive educational website exploring wireless communication from 1G to 7G.">
+<title>Wireless Evolution | 1G to 7G</title>
+<style>
+:root{--bg:#071426;--panel:#10233d;--panel2:#142c4b;--text:#eef6ff;--muted:#b6c6d9;--cyan:#54e1e6;--violet:#a58bff;--line:#294463;--gold:#ffd479}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(circle at 85% 5%,#1a315a 0,transparent 28%),linear-gradient(145deg,#06101f,#0a1b31 60%,#101b3a);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.65}
+a{color:inherit;text-decoration:none}.wrap{width:min(1120px,92%);margin:auto}
+header{position:sticky;top:0;z-index:20;background:#071426ef;backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:14px 0}.brand{font-weight:900;letter-spacing:.4px;color:var(--cyan)}.navlinks{display:flex;gap:18px;flex-wrap:wrap;font-size:.92rem;color:var(--muted)}.navlinks a:hover{color:var(--cyan)}
+.hero{padding:82px 0 55px;display:grid;grid-template-columns:1.15fr .85fr;gap:35px;align-items:center}.eyebrow{color:var(--cyan);font-weight:700;letter-spacing:2px;font-size:.8rem;text-transform:uppercase}.hero h1{font-size:clamp(2.3rem,6vw,4.8rem);line-height:1.12;margin:14px 0}.gradient{background:linear-gradient(90deg,var(--cyan),var(--violet));-webkit-background-clip:text;background-clip:text;color:transparent}.hero p{color:var(--muted);font-size:1.08rem;max-width:650px}.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:25px}.btn{padding:11px 18px;border-radius:12px;font-weight:750;border:1px solid var(--cyan);background:var(--cyan);color:#061426;cursor:pointer}.btn.secondary{background:transparent;color:var(--text);border-color:var(--line)}.orb{min-height:290px;display:grid;place-items:center;position:relative}.globe{width:min(270px,70vw);aspect-ratio:1;border:1px solid #54e1e688;border-radius:50%;background:radial-gradient(circle at 35% 30%,#54e1e633,transparent 45%),repeating-radial-gradient(circle,transparent 0 29px,#54e1e633 30px 31px);box-shadow:0 0 70px #54e1e622,inset 0 0 50px #a58bff22;display:grid;place-items:center;font-size:5rem;animation:float 5s ease-in-out infinite}.orbit{position:absolute;width:330px;height:120px;border:1px solid #a58bff88;border-radius:50%;transform:rotate(-28deg)}@keyframes float{50%{transform:translateY(-12px)}}
+section{padding:58px 0}.section-head{margin-bottom:28px}.section-head h2{font-size:clamp(1.7rem,4vw,2.5rem);margin:0 0 8px}.section-head p{color:var(--muted);margin:0}.timeline{display:grid;grid-template-columns:repeat(7,1fr);gap:10px;margin:25px 0}.timebtn{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:15px 8px;color:var(--text);cursor:pointer;transition:.2s}.timebtn strong{display:block;font-size:1.35rem;color:var(--cyan)}.timebtn small{color:var(--muted)}.timebtn.active,.timebtn:hover{border-color:var(--cyan);background:#153653;transform:translateY(-3px)}
+.detail{background:linear-gradient(135deg,#10243e,#142c4b);border:1px solid var(--line);border-radius:22px;padding:26px;display:grid;grid-template-columns:1fr 1fr;gap:22px}.detail h3{font-size:1.7rem;margin:0 0 8px}.detail p{color:var(--muted)}.facts{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.fact{background:#07182b88;border:1px solid var(--line);padding:13px;border-radius:13px}.fact span{display:block;color:var(--muted);font-size:.82rem}.fact b{color:var(--cyan)}.tag{display:inline-block;border-radius:30px;background:#54e1e61a;color:var(--cyan);padding:4px 10px;font-size:.8rem;margin:4px 4px 4px 0}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.card{background:var(--panel);border:1px solid var(--line);border-radius:17px;padding:20px}.card h3{margin:0 0 8px}.card p,.card li{color:var(--muted)}.card ul{padding-left:20px;margin-bottom:0}.icon{font-size:1.7rem;margin-bottom:8px}
+.tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:16px}table{border-collapse:collapse;width:100%;min-width:720px;background:var(--panel)}th,td{text-align:left;padding:13px 15px;border-bottom:1px solid var(--line)}th{color:var(--cyan);background:#142c4b}td{color:var(--muted)}tr:last-child td{border:0}
+.notice{background:#332a1744;border:1px solid #806b39;border-radius:14px;padding:16px;color:#f8e7bd}
+footer{border-top:1px solid var(--line);padding:30px 0;color:var(--muted);font-size:.9rem}.refs a{color:var(--cyan);text-decoration:underline}.quiz{background:var(--panel);border:1px solid var(--line);padding:22px;border-radius:18px}.quiz button{margin:6px 6px 0 0}.feedback{margin-top:12px;color:var(--gold);font-weight:700}
+@media(max-width:800px){.hero{grid-template-columns:1fr;padding-top:55px}.orb{min-height:230px}.timeline{grid-template-columns:repeat(4,1fr)}.detail{grid-template-columns:1fr}.cards{grid-template-columns:1fr 1fr}.nav{align-items:flex-start;flex-direction:column}.navlinks{gap:12px}}
+@media(max-width:520px){.cards{grid-template-columns:1fr}.timeline{grid-template-columns:repeat(2,1fr)}.facts{grid-template-columns:1fr 1fr}.hero h1{font-size:2.6rem}}
+</style>
+</head>
+<body>
+<header><div class="wrap nav"><a class="brand" href="#home">◉ WIRELESS EVOLUTION</a><nav class="navlinks"><a href="#timeline">Timeline</a><a href="#compare">Comparison</a><a href="#future">The Future</a><a href="#quiz">Quiz</a><a href="#references">References</a></nav></div></header>
+<main>
+<section class="wrap hero" id="home">
+<div><div class="eyebrow">The Journey of Communication Technology</div><h1>From 1G to <span class="gradient">7G</span><br>The Wireless Revolution</h1>
+<p>From analogue voice calls to a future of intelligent, ultra-fast, and ubiquitous connectivity, every generation of mobile communication has transformed our world. Explore that journey through this interactive timeline.</p>
+<div class="actions"><a class="btn" href="#timeline">Start Exploring ↓</a><a class="btn secondary" href="#compare">Compare Generations</a></div></div>
+<div class="orb" aria-label="Decorative digital globe illustration"><div class="orbit"></div><div class="globe">🌐</div></div>
+</section>
+<section class="wrap" id="timeline">
+<div class="section-head"><div class="eyebrow">Interactive Timeline</div><h2>What Changed in Each Generation?</h2><p>Select a generation below to explore its key details.</p></div>
+<div class="timeline" id="timelineButtons"></div><div class="detail" id="generationDetail" aria-live="polite"></div>
+</section>
+<section class="wrap" id="features">
+<div class="section-head"><div class="eyebrow">Key Ideas</div><h2>Major Technological Shifts</h2><p>Each new generation addressed limitations of the previous one and created new possibilities.</p></div>
+<div class="cards">
+<article class="card"><div class="icon">📞</div><h3>Analogue to Digital</h3><p>1G used analogue voice. Digital communication arrived with 2G, improving security, capacity, and service quality.</p></article>
+<article class="card"><div class="icon">🌍</div><h3>The Rise of Mobile Internet</h3><p>3G made mobile internet practical. 4G enabled faster data services such as video streaming, gaming, and rich apps.</p></article>
+<article class="card"><div class="icon">🤖</div><h3>An Intelligent, Connected World</h3><p>5G is advancing IoT and low-latency services. 6G research explores AI-native networks and more advanced connectivity.</p></article>
+</div>
+</section>
+<section class="wrap" id="compare">
+<div class="section-head"><div class="eyebrow">At a Glance</div><h2>Generation Comparison</h2><p>Data rates and frequency ranges vary by technology, network deployment, and region.</p></div>
+<div class="tablewrap"><table><thead><tr><th>Generation</th><th>Era (approx.)</th><th>Main Technologies</th><th>Data / Service</th><th>Typical Uses</th></tr></thead><tbody>
+<tr><td>1G</td><td>1980s</td><td>Analogue cellular</td><td>Voice; virtually no data service</td><td>Mobile voice calls</td></tr>
+<tr><td>2G</td><td>1990s</td><td>GSM, IS-95, GPRS/EDGE</td><td>Digital voice, SMS; EDGE reached hundreds of kbps in theory</td><td>SMS, basic data</td></tr>
+<tr><td>3G</td><td>2000s</td><td>UMTS/WCDMA, CDMA2000</td><td>Hundreds of kbps to several Mbps or more</td><td>Web, video calls</td></tr>
+<tr><td>4G</td><td>2010s</td><td>LTE, LTE-Advanced</td><td>Tens to hundreds of Mbps</td><td>HD video, gaming</td></tr>
+<tr><td>5G</td><td>2019 onward</td><td>5G NR, massive MIMO</td><td>Gbps-level peak rates possible</td><td>IoT, smart factories, AR/VR</td></tr>
+<tr><td>6G</td><td>Expected in the 2030s</td><td>AI-native, sub-THz research</td><td>Targets under development</td><td>Immersive communication, sensing</td></tr>
+<tr><td>7G</td><td>Undetermined future</td><td>Speculative concepts</td><td>No recognized standard or speed</td><td>Potential ubiquitous connectivity</td></tr>
+</tbody></table></div>
+</section>
+<section class="wrap" id="future">
+<div class="section-head"><div class="eyebrow">Looking Ahead</div><h2>6G and 7G: Possibilities vs. Reality</h2></div>
+<div class="cards">
+<article class="card"><h3>6G — Research and Planning</h3><p>6G is not commercially deployed yet. Current research includes:</p><ul><li>AI-native network management</li><li>Higher-frequency sub-THz concepts</li><li>Integrated communication and sensing</li><li>Advanced immersive experiences</li></ul></article>
+<article class="card"><h3>7G — A Speculative Future Concept</h3><p>There is no official 7G standard, specification, or launch date. Possible ideas include:</p><ul><li>Earth and space network integration</li><li>Broader global connectivity</li><li>Autonomous and intelligent networks</li><li>New human-machine interaction</li></ul></article>
+</div>
+<p class="notice"><strong>Important:</strong> International research and standardisation work for 6G is underway. 7G remains speculative. Do not present future possibilities as established technology.</p>
+</section>
+<section class="wrap" id="quiz">
+<div class="section-head"><div class="eyebrow">Test Your Knowledge</div><h2>Quick Quiz</h2></div>
+<div class="quiz"><h3>Which generation first introduced digital cellular communication?</h3><div><button class="btn secondary" onclick="answer(false)">1G</button><button class="btn secondary" onclick="answer(true)">2G</button><button class="btn secondary" onclick="answer(false)">3G</button></div><div class="feedback" id="feedback" aria-live="polite"></div></div>
+</section>
+<section class="wrap refs" id="references">
+<div class="section-head"><div class="eyebrow">Learn More</div><h2>References</h2></div>
+<div class="card"><ol>
+<li><a href="https://www.itu.int/" target="_blank" rel="noopener">International Telecommunication Union (ITU)</a></li>
+<li><a href="https://www.3gpp.org/" target="_blank" rel="noopener">3GPP</a></li>
+<li><a href="https://www.gsma.com/" target="_blank" rel="noopener">GSMA</a></li>
+<li><a href="https://www.itu.int/rec/R-REC-M.2160/" target="_blank" rel="noopener">ITU-R Recommendation M.2160</a></li>
+</ol></div>
+</section>
+</main>
+<footer><div class="wrap">© 2026 Wireless Evolution Project · Educational website · Built with HTML, CSS, and JavaScript.</div></footer>
+<script>
+const generations=[
+{g:"1G",era:"1980s",name:"First Generation — Analogue Voice",tech:"AMPS, NMT, TACS",freq:"Typically 800–900 MHz bands",rate:"No meaningful data service",features:["Analogue signals","Voice calls only","Large mobile handsets"],pros:["Introduced mobile voice communication","Enabled calls while moving"],cons:["Low security","Limited voice quality and capacity","No SMS or internet"],uses:"Early mobile voice communication"},
+{g:"2G",era:"1990s",name:"Second Generation — Digital Communication",tech:"GSM, IS-95; later GPRS and EDGE",freq:"850/900/1800/1900 MHz (region-dependent)",rate:"GPRS/EDGE ranged from tens to hundreds of kbps theoretically",features:["Digital voice","SMS and MMS","SIM-based identity in GSM"],pros:["Better voice quality and security","More efficient spectrum use","Text messaging"],cons:["Low internet speed","Limited multimedia capability"],uses:"Voice calls, SMS, basic internet"},
+{g:"3G",era:"2000s",name:"Third Generation — Mobile Internet",tech:"UMTS/WCDMA, CDMA2000, HSPA",freq:"Commonly around 1.8–2.1 GHz",rate:"Hundreds of kbps to several Mbps",features:["Mobile web browsing","Video calling","Multimedia services"],pros:["Faster data than 2G","Enabled email and online services"],cons:["Slower than 4G","Higher battery demands"],uses:"Video calls, browsing, GPS apps"},
+{g:"4G",era:"2010s",name:"Fourth Generation — Mobile Broadband",tech:"LTE, LTE-Advanced, OFDMA",freq:"Various bands, including roughly 700 MHz to 2.6 GHz",rate:"Tens to hundreds of Mbps",features:["All-IP network","HD video streaming","VoLTE and gaming"],pros:["Fast downloads","Lower latency","Richer multimedia"],cons:["Coverage depends on location","Higher bands may have shorter range"],uses:"Streaming, learning, gaming"},
+{g:"5G",era:"2019 onward",name:"Fifth Generation — Advanced Connectivity",tech:"5G NR, massive MIMO, beamforming",freq:"Sub-6 GHz and mmWave",rate:"Gbps-level peak rates are possible",features:["High data capacity","Low-latency targets","Many IoT devices"],pros:["Improved speed and capacity","New industrial uses"],cons:["Uneven coverage","New infrastructure"],uses:"IoT, smart factories, AR/VR"},
+{g:"6G",era:"Expected in the 2030s",name:"Sixth Generation — Under Research",tech:"IMT-2030 research; AI-native and sub-THz concepts",freq:"Higher frequencies remain under study",rate:"Research targets only",features:["AI-native concepts","Communication and sensing","Immersive services"],pros:["Potential new digital services","More intelligent networks"],cons:["Standards remain developing","Cost and technical challenges"],uses:"Potential immersive communication and sensing"},
+{g:"7G",era:"Undetermined future",name:"Seventh Generation — Speculative Concept",tech:"No recognized technical standard exists",freq:"Not defined",rate:"Not defined",features:["Possible Earth-space integration","Future autonomous networks","Still speculative"],pros:["Potential remote-area connectivity","Encourages future research"],cons:["Technology and timeline unknown","No established features"],uses:"Potential future applications only"}
+];
+const buttons=document.getElementById("timelineButtons"),detail=document.getElementById("generationDetail");
+function showGeneration(i){const d=generations[i];document.querySelectorAll(".timebtn").forEach((b,j)=>b.classList.toggle("active",j===i));detail.innerHTML=`<div><span class="tag">${d.era}</span><h3>${d.g} · ${d.name}</h3><p><b>Technology:</b> ${d.tech}</p><p><b>Frequency:</b> ${d.freq}</p><p><b>Data rate:</b> ${d.rate}</p><h4>Key Features</h4>${d.features.map(x=>`<span class="tag">${x}</span>`).join("")}</div><div><div class="facts"><div class="fact"><span>Advantages</span><b>${d.pros.join(" · ")}</b></div><div class="fact"><span>Limitations</span><b>${d.cons.join(" · ")}</b></div><div class="fact" style="grid-column:1/-1"><span>Applications</span><b>${d.uses}</b></div></div></div>`}
+generations.forEach((d,i)=>{const b=document.createElement("button");b.className="timebtn";b.innerHTML=`<strong>${d.g}</strong><small>${d.era}</small>`;b.addEventListener("click",()=>showGeneration(i));buttons.appendChild(b)});showGeneration(0);
+function answer(correct){document.getElementById("feedback").textContent=correct?"Correct! 2G introduced digital cellular communication.":"Try again. 1G was analogue; digital technology arrived with the next generation."}
+</script>
+</body>
+</html>
